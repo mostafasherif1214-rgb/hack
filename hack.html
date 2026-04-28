@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang=“en”>
+<head>
+<meta charset=“UTF-8”>
+
+<!-- 📱 Mobile friendly viewport -->
+<meta name=“viewport” content=“width=device-width, initial-scale=1.0”>
+
+<title>System Breach</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #00ff00;
+  font-family: monospace;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* MATRIX */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* TITLE */
+.glitch {
+  font-size: 8vw;
+  text-align: center;
+  margin-top: 8vh;
+  color: red;
+  animation: glitch 1s infinite;
+}
+
+@keyframes glitch {
+  0% { text-shadow: 2px 2px red; }
+  25% { text-shadow: -2px -2px blue; }
+  50% { text-shadow: 2px -2px green; }
+  75% { text-shadow: -2px 2px purple; }
+  100% { text-shadow: 2px 2px red; }
+}
+
+/* TERMINAL */
+#terminal {
+  margin: 15px;
+  font-size: 4vw;
+  white-space: pre-line;
+}
+  /* PROGRESS BAR */
+#progressContainer {
+  width: 90%;
+  margin: 15px auto;
+  border: 1px solid #00ff00;
+}
+
+#progressBar {
+  width: 0%;
+  height: 12px;
+  background: #00ff00;
+}
+
+/* POPUP */
+#popup {
+  position: fixed;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: black;
+  border: 2px solid red;
+  color: red;
+  padding: 20px;
+  display: none;
+  text-align: center;
+  width: 80%;
+}
+
+/* FLASH EFFECT */
+.flash {
+  animation: flash 0.2s infinite;
+}
+
+@keyframes flash {
+  0% { background: black; }
+  50% { background: darkred; }
+  100% { background: black; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id=“matrix”></canvas>
+
+<div class=“glitch”>SYSTEM COMPROMISED</div>
+
+<div id=“terminal”></div>
+
+<div id=“progressContainer”>
+  <div id=“progressBar”></div>
+</div>
+
+<div id=“popup”></div>
+
+<script>
+  // 📱 CANVAS SETUP (with resize fix)
+const canvas = document.getElementById(“matrix”);
+const ctx = canvas.getContext(“2d”);
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener(“resize”, resizeCanvas);
+
+const letters = “01ABCDEFGHIJKLMNOPQRSTUVWXYZ”;
+const fontSize = 14;
+let columns = canvas.width / fontSize;
+let drops = Array(Math.floor(columns)).fill(1);
+
+function drawMatrix() {
+  ctx.fillStyle = “rgba(0,0,0,0.05)”;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = “#0f0”;
+  ctx.font = fontSize + “px monospace”;
+
+  for (let i = 0; i < drops.length; i++) {
+    const text = letters[Math.floor(Math.random() * letters.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+      drops[i] = 0;
+
+    drops[i]++;
+  }
+}
+setInterval(drawMatrix, 40);
+  // TERMINAL TEXT
+const lines = [
+  “Initializing breach...”,
+  “Bypassing firewall...”,
+  “Tracking system...”,
+  “Location scan complete...GUPCO COMPOUND MAADI”,
+  “Accessing system...”,
+  “Cracking password...110509”
+    “loading picturs...”,
+      “loading all account info mima...”,
+      “device name iphone 14...”,
+];
+
+let index = 0;
+
+function typeLine() {
+  if (index < lines.length) {
+    document.getElementById(“terminal”).innerHTML += lines[index] + “\n”;
+    index++;
+    setTimeout(typeLine, 700);
+  } else {
+    fakePassword();
+  }
+}
+typeLine();
+  // PASSWORD SIMULATION
+function fakePassword() {
+  let attempts = 0;
+  const term = document.getElementById(“terminal”);
+
+  const interval = setInterval(() => {
+    attempts++;
+    term.innerHTML += “Attempt “ + attempts + “: “ +
+      Math.random().toString(36).substring(2, 😎 + “\n”;
+
+    if (attempts > 10) {
+      clearInterval(interval);
+      showPopup(“ACCESS DENIED”, true);
+      setTimeout(() => showPopup(“ACCESS GRANTED”, false), 2000);
+    }
+  }, 180);
+}
+  // POPUP
+function showPopup(text, denied) {
+  const popup = document.getElementById(“popup”);
+  popup.innerText = text;
+  popup.style.display = “block”;
+
+  if (denied) {
+    document.body.classList.add(“flash”);
+  } else {
+    document.body.classList.remove(“flash”);
+  }
+}
+
+// PROGRESS BAR
+let width = 0;
+function loadBar() {
+  if (width < 100) {
+    width++;
+    document.getElementById(“progressBar”).style.width = width + “%”;
+    setTimeout(loadBar, 35);
+  }
+}
+loadBar();
+</script>
+
+</body>
+</html>
